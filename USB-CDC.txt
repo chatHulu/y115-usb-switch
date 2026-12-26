@@ -1,0 +1,50 @@
+Y115 R1 ｜ USB CDC 串口开发速查 ｜ 0.4.0，兼容 0.3.0 基础命令
+
+用 CTL 数据线连接。只需系统串口读写，不依赖额外程序、配置文件、HID、网页或网络。
+找 1A86:5722 下的 CDC 串口，按 USB 序列号和物理连接定位目标。存在同名板时先消除歧义。
+Windows 选对应 COM 口，macOS 选 /dev/cu.usbmodem…，Linux 选 /dev/ttyACM…。
+115200、8N1、无流控。发送 ASCII，每条末尾加 LF（0A），每次等一整行 CRLF 再发下一条。
+不要把以下说明文字发给板。单条命令最多 111 个可打印字符，回复可能分成多个 USB 包。
+
+只读入门，逐行发送
+VER
+CAPS
+STATUS
+
+VER 回复 OK usbsw-fw 0.4.0-y115，CAPS 含 aux=2 stages=16 时支持以下帮助和 AUX 操作。
+Half
+HELP
+AUX1 STATUS
+AUX2 STATUS
+
+Half、half、HALF、HELP、help 同义。PING 返回 OK PONG。
+0.3.0 也支持 VER、CAPS、PING、STATUS、SELFTEST、OFF、DATA、CHG。旧版不发 AUX 或 Half。
+解析 CAPS、STATUS 时按空格拆分 key=value，忽略未知键，勿要求整行与旧版完全相等。
+SELFTEST A81CD342 在 USB 稳定 OFF 时应回 OK SELFTEST A81CD342。参数为 8 位大写十六进制。
+
+以下是独立操作示例，按需选一条，不要整页发送。
+AUX1 ON                        第一路持续吸合
+AUX1 OFF                       取消第一路动作并释放
+AUX2 PULSE 150                 第二路短按 150 ms
+AUX2 PULSE 3000                第二路长按 3 秒
+AUX1 SEQ 150 200 150           第一路按 150、松 200、按 150 ms，结束释放
+AUX2 SEQ 3000 500 150 200 150  第二路长按后双短按
+AUX ALL OFF                    两路取消并释放，USB 档位不变
+
+两路可独立运行。SEQ 从吸合开始交替，1 至 16 段，每段 10 至 60000 ms，整数无前导零，用一个空格分隔。
+手动 ON 后先 OFF 再启动定时动作。定时由板子执行，关闭串口不代表取消。上电不重放 AUX。
+OK AUX1 on=1 job=7 step=1 total=3 left_ms=150 是回复示例。
+任务完成需在同次启动下确认 job 未变且 total=0、on=0。left_ms 是当前段剩余值。
+超时或 ERR BUSY 先查同路 STATUS，不盲重发。控制脚回读不代表机械触点实际闭合。
+
+USB 选路与 AUX 分开
+OFF      仅断开 USB 并保存断开档位
+DATA     从稳定 OFF 选通信
+CHG      从稳定 OFF 选充电
+
+从一档切另一档先发 OFF。轮询 STATUS，确认 mode=OFF、target=OFF、saved=OFF、phase=0、
+busy=0、en=0、sel=0、conflict=0、usb_cfg=1，再发 DATA 或 CHG。接通后确认 mode、target、
+saved 一致，phase=5、busy=0、conflict=0。OK 只表示请求受理。0.3.0 和 0.4.0 不需 KEEP。
+要全部断开，分别发送 AUX ALL OFF 和 OFF，逐条等回复并复查两路与主路。
+ERR SAVE 或故障时停止操作，先隔离外部电源，不靠重新上电确认断开。
+CDC 无法测量触点、CC、VBUS 或功率。固件下载单独使用 CH552 USB ISP，运行时控制不用 ISP。
