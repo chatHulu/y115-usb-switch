@@ -1,7 +1,7 @@
 """Independent decoder for the two Intel HEX files. Reject overlaps, boot-area data or descriptor drift."""
 from pathlib import Path
 from hashlib import sha256
-import json, re
+import json, re, sys
 
 def check(x, err):
     if not x:
@@ -25,12 +25,15 @@ def decode(path):
     check(end and 0 in data,'missing reset or end record')
     return bytes(data.get(i,255) for i in range(max(data)+1))
 
-base='release/y115-r1-ctl500-0.4.0'
+unit=int(sys.argv[1]) if len(sys.argv)>1 else 2
+check(1 <= unit <= 99,'unit range')
+serial=f'Y115-R1-{unit:02d}'
+base=f'release/y115-r1-ctl500-0.4.0-{unit:02d}'
 b=Path(base+'.bin').read_bytes()
 for file in ['build/y115.ihx','build/repeat/y115.ihx',base+'.hex']:
     check(decode(file)==b,file+' differs')
 check(len(b)<=0x3800 and b.count(b'usbsw-fw 0.4.0-y115\x00')==1,'image size or label')
-check('Y115-R1-02'.encode('utf-16le') in b and 'USB-SW-RELAY'.encode('utf-16le') in b,'USB identity')
+check(b.count(bytes([22,3])+serial.encode('utf-16le'))==1 and 'USB-SW-RELAY'.encode('utf-16le') in b,'USB identity')
 m=Path('build/y115.map').read_text()
 for offset,name in [(0,'s_GSINIT0'),(11,'_timer0_isr'),(67,'_usb_isr')]:
     dest=int.from_bytes(b[offset+1:offset+3],'big')
@@ -57,5 +60,5 @@ mem=Path('build/y115.mem').read_text()
 x0,x1=re.search(r'EXTERNAL RAM\s+(0x\w+)\s+(0x\w+)',mem).groups()
 check(int(x0,16)==320 and int(x1,16)<1024,'USB buffers vs XRAM')
 print('PASS independent HEX checksums, two SDCC outputs, BIN, vectors, 14 KiB limit, DMA/XRAM, CDC/HID')
-print(json.dumps(dict(bytes=len(b),sha256=sha256(b).hexdigest(),last_code_address=hex(len(b)-1),
+print(json.dumps(dict(serial=serial,bytes=len(b),sha256=sha256(b).hexdigest(),last_code_address=hex(len(b)-1),
       max_mA=cfg[8]*2,usb_interfaces=interfaces,xram=[x0,x1],hardware_tested=False)))

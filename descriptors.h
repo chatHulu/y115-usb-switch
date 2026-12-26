@@ -1,5 +1,13 @@
 /* Y115 local bench device. Preserve the example VID/PID for this one unit only. */
-#define SERIAL_TEXT "Y115-R1-02"
+#ifdef SERIAL_TEXT
+#error SERIAL_TEXT was unused. Set Y115_UNIT instead.
+#endif
+#ifndef Y115_UNIT
+#define Y115_UNIT 2
+#endif
+#if Y115_UNIT < 1 || Y115_UNIT > 99
+#error Invalid Y115 unit number
+#endif
 #define POWER_UNITS 250u
 #define REPORT_LEN 16
 #define HID_OFFSET 84
@@ -28,4 +36,4 @@ static const __code uint8_t config_desc[] = {
 static const __code uint8_t lang_desc[]={4,3,9,4};
 static const __code uint8_t maker_desc[]={10,3,'Y',0,'1',0,'1',0,'5',0};
 static const __code uint8_t product_desc[]={26,3,'U',0,'S',0,'B',0,'-',0,'S',0,'W',0,'-',0,'R',0,'E',0,'L',0,'A',0,'Y',0};
-static const __code uint8_t serial_desc[]={22,3,'Y',0,'1',0,'1',0,'5',0,'-',0,'R',0,'1',0,'-',0,'0',0,'2',0};
+static const __code uint8_t serial_desc[]={22,3,'Y',0,'1',0,'1',0,'5',0,'-',0,'R',0,'1',0,'-',0,'0'+Y115_UNIT/10,0,'0'+Y115_UNIT%10,0};

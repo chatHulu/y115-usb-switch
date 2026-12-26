@@ -69,6 +69,11 @@ static void expect(const char *c,const char *r) {
 }
 static void descriptors(void) {
     uint8_t i;
+    char expected[11];
+    test(snprintf(expected, sizeof expected, "Y115-R1-%02d", Y115_UNIT)==10);
+    setup(0x80,6,0x0303,0,255);
+    test(UEP0_T_LEN==22 && ep0[0]==22 && ep0[1]==3);
+    for (i=0;i<10;i++) test(ep0[2+2*i]==expected[i] && ep0[3+2*i]==0);
     setup(0x80,6,0x0200,0,9); test(UEP0_T_LEN==9 && ep0[4]==3 && ep0[8]==250);
     setup(0x80,6,0x0200,0,255);
     test(UEP0_T_LEN==64 && !memcmp(ep0,config_desc,64));
@@ -159,7 +164,31 @@ static void persistence(void) {
     test(!restore_pending && !pin_en);
 }
 #include "actions.h"
+/* Characterize hazards on the original R1. A successful regression here
+   documents a limitation and is never proof of physical isolation. */
+static void off_limitations(void) {
+    boot(0); begin_data(); fail_at=writes+1;
+    expect("OFF","ERR SAVE");
+    test(phase==FAULT && !pin_en);
+    expect("OFF","ERR FAULT");
+    reboot();
+    test(restore_pending && saved==M_DATA);
+    step(1000); step(100); configure(1); step(0); step(100); step(100);
+    test(phase==LIVE && pin_en && pin_sel);
+    puts("LIMIT: first write failed; old DATA can return after cold boot");
+
+    boot(0); begin_data(); exchange("AUX1 ON"); test(pin_a1);
+    exchange("AUX ALL OFF"); test(!pin_a1 && pin_en && phase==LIVE);
+    exchange("AUX2 ON"); exchange("OFF"); step(1000); step(100);
+    expect("SELFTEST A81CD342","OK SELFTEST A81CD342");
+    test(!pin_en && pin_a2);
+    exchange("AUX ALL OFF"); exchange("AUX1 SEQ 20 50 20"); step(20);
+    test(!pin_a1 && !pin_a2 && channels[0].count==3);
+    step(50); test(pin_a1);
+    exchange("AUX ALL OFF");
+}
 int main(void) {
+    off_limitations();
     aux_suite();
     persistence();
     boot(0); descriptors();
