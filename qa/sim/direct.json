@@ -1,0 +1,69 @@
+{
+  "kind": "sim",
+  "run": "SIM-Run1",
+  "clock": "SIM-Clock1",
+  "host": "SIM-Host-Port5",
+  "endpoint": "SIM-Echo-1",
+  "topology": "direct",
+  "capture": "SIM-CAP-direct",
+  "one_source": true,
+  "j3_empty": true,
+  "continuous": true,
+  "aux_unloaded": true,
+  "events": [
+    {
+      "n": 1,
+      "ms": 0,
+      "event": "EMPTY",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 2,
+      "ms": 2000,
+      "event": "CONNECT"
+    },
+    {
+      "n": 3,
+      "ms": 2010,
+      "event": "ATTACH",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 4,
+      "ms": 3010,
+      "event": "ENUM",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 5,
+      "ms": 3100,
+      "event": "TX",
+      "endpoint": "SIM-Echo-1",
+      "hex": "CAFE1200"
+    },
+    {
+      "n": 6,
+      "ms": 3300,
+      "event": "RX",
+      "endpoint": "SIM-Echo-1",
+      "hex": "CAFE1200"
+    },
+    {
+      "n": 7,
+      "ms": 12000,
+      "event": "DISCONNECT"
+    },
+    {
+      "n": 8,
+      "ms": 12030,
+      "event": "DETACH",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 9,
+      "ms": 15200,
+      "event": "END",
+      "endpoint": "SIM-Echo-1"
+    }
+  ]
+}

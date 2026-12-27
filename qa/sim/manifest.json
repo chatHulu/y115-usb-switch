@@ -1,0 +1,32 @@
+{
+  "kind": "sim",
+  "run": "SIM-Run1",
+  "clock": "SIM-Clock1",
+  "host": "SIM-Host-Port5",
+  "endpoint": "SIM-Echo-1",
+  "schema": "y115-r1-observations/1",
+  "window_ms": 10000,
+  "after_ms": 2000,
+  "delay_ms": 100,
+  "max_mv": 90,
+  "boards": {
+    "04": {
+      "serial": "Y115-R1-02",
+      "port": "SIM-Port02",
+      "chip": "SIM-Chip02",
+      "image_sha256": "af55b821aa1e42bcc5284565b88398e8a02958a91aa92f0794f3f92390185e02"
+    },
+    "02": {
+      "serial": "Y115-R1-04",
+      "port": "SIM-Port04",
+      "chip": "SIM-Chip04",
+      "image_sha256": "95c50c774d5617cd625665f3c6f4487c80058461646d1a3e5301f6132f6c1f00"
+    }
+  },
+  "traces": {
+    "direct": "fdac21de7eb14a4d6e070bc342f7f8990793ee2db8fc57619b83ffba17b31fa7",
+    "one04": "583425b85a115c96febf02169057008227f84dec6c0892b6e69c8e1f755ecb92",
+    "one02": "41ed183713f237765b8c2dbaa1ad145cd22e7ebe046d1bd9c25c1426674f75f5",
+    "pair": "acd541b077922f98ec448cae0708b749755db4b006d17a4e581aa7db4ea57221"
+  }
+}

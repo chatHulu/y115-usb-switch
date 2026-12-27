@@ -1,0 +1,185 @@
+{
+  "kind": "sim",
+  "run": "SIM-Run1",
+  "clock": "SIM-Clock1",
+  "host": "SIM-Host-Port5",
+  "endpoint": "SIM-Echo-1",
+  "topology": "pair",
+  "capture": "SIM-CAP-pair",
+  "one_source": true,
+  "j3_empty": true,
+  "continuous": true,
+  "aux_unloaded": true,
+  "events": [
+    {
+      "n": 1,
+      "ms": 60000,
+      "event": "EMPTY",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 2,
+      "ms": 60010,
+      "event": "PRE",
+      "board": "04",
+      "port": "SIM-Port02",
+      "serial": "Y115-R1-02",
+      "boot": "SIM-CAP-pair-04",
+      "main": "OK STATUS mode=OFF ctl=MCU target=OFF busy=0 en=0 sel=0 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=0 seq=254 reason=0 saved=OFF",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 3,
+      "ms": 60020,
+      "event": "PRE",
+      "board": "02",
+      "port": "SIM-Port04",
+      "serial": "Y115-R1-04",
+      "boot": "SIM-CAP-pair-02",
+      "main": "OK STATUS mode=OFF ctl=MCU target=OFF busy=0 en=0 sel=0 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=0 seq=254 reason=0 saved=OFF",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 4,
+      "ms": 61000,
+      "event": "DATA",
+      "board": "02",
+      "port": "SIM-Port04",
+      "serial": "Y115-R1-04",
+      "boot": "SIM-CAP-pair-02",
+      "main": "OK STATUS mode=DATA ctl=MCU target=DATA busy=0 en=1 sel=1 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=5 seq=1 reason=0 saved=DATA",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 5,
+      "ms": 62000,
+      "event": "DATA",
+      "board": "04",
+      "port": "SIM-Port02",
+      "serial": "Y115-R1-02",
+      "boot": "SIM-CAP-pair-04",
+      "main": "OK STATUS mode=DATA ctl=MCU target=DATA busy=0 en=1 sel=1 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=5 seq=1 reason=0 saved=DATA",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 6,
+      "ms": 62010,
+      "event": "ATTACH",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 7,
+      "ms": 63010,
+      "event": "ENUM",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 8,
+      "ms": 63100,
+      "event": "TX",
+      "endpoint": "SIM-Echo-1",
+      "hex": "CAFE1203"
+    },
+    {
+      "n": 9,
+      "ms": 63300,
+      "event": "RX",
+      "endpoint": "SIM-Echo-1",
+      "hex": "CAFE1203"
+    },
+    {
+      "n": 10,
+      "ms": 72000,
+      "event": "OPEN",
+      "board": "04",
+      "port": "SIM-Port02",
+      "serial": "Y115-R1-02"
+    },
+    {
+      "n": 11,
+      "ms": 72010,
+      "event": "OPEN",
+      "board": "02",
+      "port": "SIM-Port04",
+      "serial": "Y115-R1-04"
+    },
+    {
+      "n": 12,
+      "ms": 72030,
+      "event": "DETACH",
+      "endpoint": "SIM-Echo-1"
+    },
+    {
+      "n": 13,
+      "ms": 73150,
+      "event": "OFF",
+      "board": "04",
+      "port": "SIM-Port02",
+      "serial": "Y115-R1-02",
+      "boot": "SIM-CAP-pair-04",
+      "main": "OK STATUS mode=OFF ctl=MCU target=OFF busy=0 en=0 sel=0 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=0 seq=4 reason=1 saved=OFF",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 14,
+      "ms": 73160,
+      "event": "OFF",
+      "board": "02",
+      "port": "SIM-Port04",
+      "serial": "Y115-R1-04",
+      "boot": "SIM-CAP-pair-02",
+      "main": "OK STATUS mode=OFF ctl=MCU target=OFF busy=0 en=0 sel=0 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=0 seq=4 reason=1 saved=OFF",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 15,
+      "ms": 73250,
+      "event": "RESIDUAL",
+      "board": "04",
+      "mv": 89
+    },
+    {
+      "n": 16,
+      "ms": 73260,
+      "event": "RESIDUAL",
+      "board": "02",
+      "mv": -90
+    },
+    {
+      "n": 17,
+      "ms": 75160,
+      "event": "FINAL",
+      "board": "04",
+      "port": "SIM-Port02",
+      "serial": "Y115-R1-02",
+      "boot": "SIM-CAP-pair-04",
+      "main": "OK STATUS mode=OFF ctl=MCU target=OFF busy=0 en=0 sel=0 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=0 seq=4 reason=1 saved=OFF",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 18,
+      "ms": 75170,
+      "event": "FINAL",
+      "board": "02",
+      "port": "SIM-Port04",
+      "serial": "Y115-R1-04",
+      "boot": "SIM-CAP-pair-02",
+      "main": "OK STATUS mode=OFF ctl=MCU target=OFF busy=0 en=0 sel=0 aux1=0 aux2=0 pulse_left=0 host_wd=0 conflict=0 usb_cfg=1 phase=0 seq=4 reason=1 saved=OFF",
+      "aux1": "OK AUX1 on=0 job=6 step=0 total=0 left_ms=0",
+      "aux2": "OK AUX2 on=0 job=7 step=0 total=0 left_ms=0"
+    },
+    {
+      "n": 19,
+      "ms": 75200,
+      "event": "END",
+      "endpoint": "SIM-Echo-1"
+    }
+  ]
+}
